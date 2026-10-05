@@ -78,7 +78,7 @@ SPDX-License-Identifier: ISC
 				<props name="low_power_ctrl" type="DALPROP_ATTR_TYPE_UINT32">1024</props>
 				<props name="ctl_long_count_param" type="DALPROP_ATTR_TYPE_UINT32">4194320</props>
 				<props name="pu_pd_params" type="DALPROP_ATTR_TYPE_UINT32">7454734</props>
-				<props name="zqndr_zdata" type="DALPROP_ATTR_TYPE_UINT32">6688767</props>
+				<props name="zqndr_zdata" type="DALPROP_ATTR_TYPE_UINT32">6686687</props>
 				<props name="mr0" type="DALPROP_ATTR_TYPE_UINT32">48</props>
 				<props name="mr1" type="DALPROP_ATTR_TYPE_UINT32">0</props>
 				<props name="mr2" type="DALPROP_ATTR_TYPE_UINT32">148</props>
@@ -165,7 +165,7 @@ SPDX-License-Identifier: ISC
 				<props name="low_power_ctrl" type="DALPROP_ATTR_TYPE_UINT32">1024</props>
 				<props name="ctl_long_count_param" type="DALPROP_ATTR_TYPE_UINT32">4194320</props>
 				<props name="pu_pd_params" type="DALPROP_ATTR_TYPE_UINT32">7454734</props>
-				<props name="zqndr_zdata" type="DALPROP_ATTR_TYPE_UINT32">6688767</props>
+				<props name="zqndr_zdata" type="DALPROP_ATTR_TYPE_UINT32">6686687</props>
 				<props name="mr0" type="DALPROP_ATTR_TYPE_UINT32">48</props>
 				<props name="mr1" type="DALPROP_ATTR_TYPE_UINT32">0</props>
 				<props name="mr2" type="DALPROP_ATTR_TYPE_UINT32">148</props>
