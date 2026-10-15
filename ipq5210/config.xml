@@ -447,7 +447,8 @@ SPDX-License-Identifier: ISC
 			<machid>0x8080400</machid>
 			<board>RDP511</board>
 			<memory>1024M16_DDR4</memory>
-			<ddr4_boot_freq>1200000</ddr4_boot_freq>
+			<ddr4_boot_freq>1600000</ddr4_boot_freq>
+			<ddr_gpio_freq_limit_enable>1</ddr_gpio_freq_limit_enable>
 			<layouts>default,vendor</layouts>
 			<fw_override>
 				<wifi_fw image="wifi_fw_qcn9589_squashfs.img" vol_size="7168KiB"/>
@@ -473,7 +474,8 @@ SPDX-License-Identifier: ISC
 			<machid>0x8080401</machid>
 			<board>RDP512</board>
 			<memory>1024M16_DDR4</memory>
-			<ddr4_boot_freq>1200000</ddr4_boot_freq>
+			<ddr4_boot_freq>1600000</ddr4_boot_freq>
+			<ddr_gpio_freq_limit_enable>1</ddr_gpio_freq_limit_enable>
 			<layouts>default,vendor</layouts>
 			<fw_override>
 				<wifi_fw image="wifi_fw_qcn9589_squashfs.img" vol_size="7168KiB"/>
