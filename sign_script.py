@@ -46,10 +46,10 @@ KERNEL_LOAD_ADDRESS = "0x84000000"
 IMAGE_SIGN_ID_MAP = {
     "u-boot-spl.mbn":        "XBL",
     "QCLib.mbn":              "QCLIB-DDR",
-    "qcconfig-DB-HM01.1_1024M16_DDR4.elf": "QCLIB-DDR",
+    "qcconfig-RDP497_256M16_DDR3.elf": "QCLIB-DDR",
     "bl31.mbn":               "ATF",
     "tee-raw.mbn":            "OPTEE",
-    "openwrt-ipq5210-generic-norplusnand-u-boot-rdp503.mbn": "APPSBL",
+    "openwrt-ipq5210-generic-norplusnand-u-boot-rdp497.mbn": "APPSBL",
     "tmel-ipq52xx-patch.elf": "TMEL-RAM-PATCH",
     "openwrt-ipq52xx-generic-qcom_rdp497-fit-uImage.itb": "HLOS",
     "openwrt-ipq52xx-generic-squashfs-root.img":        "ROOTFS",
@@ -167,38 +167,33 @@ def sign_kernel_image(path, base, security_profile, output_dir=None):
     elf_path = os.path.join(work_dir, os.path.splitext(base)[0] + ".elf")
 
     print("signing %s (sign_id=HLOS) -> %s" % (base, outfile))
-    try:
-        if not _wrap_as_elf(path,
-                            "SECTIONS\n{\n. = %s;\n.data : {\n*(.data)\n}\n}\n" % KERNEL_LOAD_ADDRESS,
-                            elf_path, work_dir):
-            return False, None
+    if not _wrap_as_elf(path,
+                        "SECTIONS\n{\n. = %s;\n.data : {\n*(.data)\n}\n}\n" % KERNEL_LOAD_ADDRESS,
+                        elf_path, work_dir):
+        return False, None
 
-        cmd = [SECTOOLS, "secure-image", elf_path,
-              "--outfile", sectools_outfile,
-              "--image-id", "HLOS",
-              "--sign",
-              "--security-profile", security_profile,
-              "--signing-mode", SIGNING_MODE,
-              "--signature-format", SIGNATURE_FORMAT,
-              "--root-certificate-index", ROOT_CERTIFICATE_INDEX,
-              "--root-certificate-count", ROOT_CERTIFICATE_COUNT]
-        rc = _run(cmd)
-        if rc != 0:
-            print("ERROR: sectools failed (rc=%s) for image=%s sign_id=HLOS" % (rc, base))
-            return False, None
-        if not os.path.isfile(sectools_outfile):
-            print("ERROR: sectools exited 0 for %s but %s was not created" % (base, outfile))
-            return False, None
+    cmd = [SECTOOLS, "secure-image", elf_path,
+          "--outfile", sectools_outfile,
+          "--image-id", "HLOS",
+          "--sign",
+          "--security-profile", security_profile,
+          "--signing-mode", SIGNING_MODE,
+          "--signature-format", SIGNATURE_FORMAT,
+          "--root-certificate-index", ROOT_CERTIFICATE_INDEX,
+          "--root-certificate-count", ROOT_CERTIFICATE_COUNT]
+    rc = _run(cmd)
+    if rc != 0:
+        print("ERROR: sectools failed (rc=%s) for image=%s sign_id=HLOS" % (rc, base))
+        return False, None
+    if not os.path.isfile(sectools_outfile):
+        print("ERROR: sectools exited 0 for %s but %s was not created" % (base, outfile))
+        return False, None
 
-        if not output_dir:
-            os.replace(sectools_outfile, outfile)
+    if not output_dir:
+        os.replace(sectools_outfile, outfile)
 
-        print("SIGNED_OUTPUT: %s" % outfile)
-        return True, outfile
-    finally:
-        if os.path.isfile(elf_path):
-            os.remove(elf_path)
-
+    print("SIGNED_OUTPUT: %s" % outfile)
+    return True, outfile
 
 def _find_rootfs_data_offset(path):
     """Find the rootfs data offset."""
@@ -258,60 +253,47 @@ def sign_rootfs_image(path, base, kernel_signed_itb, security_profile,
     stripped_elf = os.path.join(work_dir, stem + "_stripped.elf")
     signed_stripped_elf = os.path.join(out_dir, os.path.basename(stripped_elf))
     signed_img = os.path.join(out_dir, base)
-    signed_img_tmp = signed_img if output_dir else signed_img + ".signing-tmp"
 
     print("signing %s (sign_id=ROOTFS) -> %s" % (base, signed_stripped_elf))
-    try:
-        with open(path, "rb") as src, open(stripped, "wb") as dst:
-            dst.write(src.read(offset))
+    with open(path, "rb") as src, open(stripped, "wb") as dst:
+        dst.write(src.read(offset))
 
-        if not _wrap_as_elf(stripped,
-                            "SECTIONS\n{\n. = 0x90000000;\n.data : {\n*(.data)\n}\n}\n",
-                            stripped_elf, work_dir):
-            return False, None
+    if not _wrap_as_elf(stripped,
+                        "SECTIONS\n{\n. = 0x90000000;\n.data : {\n*(.data)\n}\n}\n",
+                        stripped_elf, work_dir):
+        return False, None
 
-        cmd = [SECTOOLS, "secure-image", stripped_elf,
-              "--outfile", signed_stripped_elf,
-              "--image-id", "ROOTFS",
-              "--sign",
-              "--security-profile", security_profile,
-              "--signing-mode", SIGNING_MODE,
-              "--signature-format", SIGNATURE_FORMAT,
-              "--root-certificate-index", ROOT_CERTIFICATE_INDEX,
-              "--root-certificate-count", ROOT_CERTIFICATE_COUNT]
-        rc = _run(cmd)
-        if rc != 0:
-            print("ERROR: sectools failed (rc=%s) for image=%s sign_id=ROOTFS" % (rc, base))
-            return False, None
-        if not os.path.isfile(signed_stripped_elf):
-            print("ERROR: sectools exited 0 for %s but %s was not created"
-                 % (base, signed_stripped_elf))
-            return False, None
+    cmd = [SECTOOLS, "secure-image", stripped_elf,
+          "--outfile", signed_stripped_elf,
+          "--image-id", "ROOTFS",
+          "--sign",
+          "--security-profile", security_profile,
+          "--signing-mode", SIGNING_MODE,
+          "--signature-format", SIGNATURE_FORMAT,
+          "--root-certificate-index", ROOT_CERTIFICATE_INDEX,
+          "--root-certificate-count", ROOT_CERTIFICATE_COUNT]
+    rc = _run(cmd)
+    if rc != 0:
+        print("ERROR: sectools failed (rc=%s) for image=%s sign_id=ROOTFS" % (rc, base))
+        return False, None
+    if not os.path.isfile(signed_stripped_elf):
+        print("ERROR: sectools exited 0 for %s but %s was not created"
+             % (base, signed_stripped_elf))
+        return False, None
 
-        size_hdr_n_hash = _first_load_segment_offset(signed_stripped_elf)
-        if size_hdr_n_hash is None:
-            return False, None
-        with open(signed_stripped_elf, "rb") as f:
-            header_and_hash = f.read(size_hdr_n_hash)
-        with open(kernel_signed_itb, "ab") as f:
-            f.write(header_and_hash)
-        print("appended %d byte(s) of header+hash from %s onto %s"
-             % (size_hdr_n_hash, base, kernel_signed_itb))
+    size_hdr_n_hash = _first_load_segment_offset(signed_stripped_elf)
+    if size_hdr_n_hash is None:
+        return False, None
+    with open(signed_stripped_elf, "rb") as f:
+        header_and_hash = f.read(size_hdr_n_hash)
+    with open(kernel_signed_itb, "ab") as f:
+        f.write(header_and_hash)
+    print("appended %d byte(s) of header+hash from %s onto %s"
+         % (size_hdr_n_hash, base, kernel_signed_itb))
 
-        with open(signed_stripped_elf, "rb") as src, open(signed_img_tmp, "wb") as dst:
-            dst.write(src.read())
-
-        if not output_dir:
-            os.replace(signed_img_tmp, signed_img)
-
-        print("SIGNED_OUTPUT: %s" % signed_stripped_elf)
-        print("SIGNED_OUTPUT: %s" % signed_img)
-        return True, signed_stripped_elf
-    finally:
-        for tmp in (stripped, stripped_elf):
-            if os.path.isfile(tmp):
-                os.remove(tmp)
-
+    print("SIGNED_OUTPUT: %s" % signed_stripped_elf)
+    print("SIGNED_OUTPUT: %s" % signed_img)
+    return True, signed_stripped_elf
 
 def _expand_inputs(inputs):
     paths = []
