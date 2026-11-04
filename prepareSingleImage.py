@@ -14,6 +14,7 @@ from getopt import GetoptError
 
 arch=""
 flash="nor,tiny-nor,nand,norplusnand,emmc,norplusemmc"
+combine_rootfs = False
 ipq5424_supported_flash="nor,nand,norplusnand,emmc,norplusemmc,norplusemmc-gpt,norplusnand-gpt"
 ipq5210_supported_flash="nor,nand,norplusnand,emmc,norplusemmc,norplusemmc-gpt,norplusnand-gpt"
 ipq9650_supported_flash="nor,nand,norplusnand,emmc,norplusemmc,norplusemmc-gpt,norplusnand-gpt"
@@ -124,6 +125,9 @@ def print_help():
     print("\t\tIf not specified partition table(s) will not be generated")
     print("\t\tThis Argument does not take any value\n")
     print("\t\te.g python prepareSingleImage.py --genpart\n\n")
+
+    print("--combine_rootfs \tMerge rootfs_1 into rootfs when generating partition tables")
+    print("\t\te.g python prepareSingleImage.py --genpart --fltype=nand,emmc --combine_rootfs\n\n")
 
     print("--genbootconf \tWhether bootconfig binaries to be generated")
     print("\t\tIf not specified bootconfig binaries will not be generated")
@@ -742,10 +746,14 @@ def gen_part(flash):
     global configDir
     global flash_size
     global total_blocks
+    global combine_rootfs
 
     flash_partition_path = srcDir + '/gen_flash_partition_bin.py'
     for flash_type in flash.split(","):
-        prc = subprocess.Popen(['python', flash_partition_path, '-c', configDir, '-f', flash_type, '-o', inDir, '-s', flash_size, '-t', total_blocks], cwd=cdir)
+        command = ['python', flash_partition_path, '-c', configDir, '-f', flash_type, '-o', inDir, '-s', flash_size, '-t', total_blocks]
+        if combine_rootfs:
+            command.append('--combine_rootfs')
+        prc = subprocess.Popen(command, cwd=cdir)
         prc.wait()
 
         if prc.returncode != 0:
@@ -1315,6 +1323,7 @@ def main():
     global memory
     global flash_size
     global total_blocks
+    global combine_rootfs
     global soc_dir
     global attach1_dir
     global attach2_dir
@@ -1350,7 +1359,7 @@ def main():
                 "bootimg=", "tzimg=", "nhssimg=", "rpmimg=", "wififwimg",
                 "gencdt", "gencdtmbn", "genxblcfg", "genqccfg", "genmelf", "dtc_path=", "memory=", "mbnv=",
                 "total_blocks=", "flash_size=", "genpart", "genbootconf", "genbootconf_crc",
-                "genmbn", "lk", "genbootldr", "genlicense", "gentfambn", "genopteembn", "combined_soc", "soc=","attach1=",
+                "genmbn", "lk", "genbootldr", "genlicense", "gentfambn", "genopteembn", "combined_soc", "combine_rootfs", "soc=","attach1=",
 		"attach2=", "attach3=", "attach4=", "attach5=", "help"])
         except GetoptError as e:
             print_help()
@@ -1430,6 +1439,8 @@ def main():
                 to_generate_bootconf_crc = "true"
             elif option == "--genpart":
                 to_generate_part = "true"
+            elif option == "--combine_rootfs":
+                combine_rootfs = True
             elif option == "--genmbn":
                 to_generate_mbn = "true"
             elif option == "--lk":

@@ -84,6 +84,7 @@ skip_4k_nand = "false"
 atf = "false"
 tiny_16m = "false"
 multi_wifi_fw = "false"
+combine_rootfs = False
 
 # Note: ipq806x didn't expose any relevant version */
 soc_hw_version_ipq40xx = { 0x20050100 };
@@ -1493,6 +1494,13 @@ class Pack(object):
                             pass
                         diff_files = "" # Clear for next iteration
 
+            # --combine_rootfs merges rootfs_1 into rootfs in the generated
+            # partition table while the source XML still lists it.
+            # Do not try to flash this merged entry separately.
+            if combine_rootfs and partition.lower().replace("0:", "") == "rootfs_1":
+                print("Skipping rootfs_1; it is merged into rootfs (--combine_rootfs)")
+                continue
+
             if "0:BOOTCONFIG" in partition:
                 try:
                     ret = self.__gen_flash_script_bootconfig(entries, partition, flinfo, script, section)
@@ -2007,6 +2015,12 @@ class Pack(object):
 
 
             part_info = self.__get_part_info(partition)
+            # --combine_rootfs merges rootfs_1 into rootfs in the generated
+            # partition table while the source XML still lists it.
+            # Do not try to flash this merged entry separately.
+            if combine_rootfs and partition.lower().replace("0:", "") == "rootfs_1":
+                print("Skipping rootfs_1; it is merged into rootfs (--combine_rootfs)")
+                continue
 
             section_label = partition.split(":")
             if len(section_label) != 1:
@@ -2587,6 +2601,7 @@ class ArgParser(object):
         global skip_4k_nand
         global multi_wifi_fw
         global flash_size
+        global combine_rootfs
         flash_size = ""
 
         """Start the parsing process, and populate members with parsed value.
@@ -2597,7 +2612,7 @@ class ArgParser(object):
         cdir = os.path.abspath(os.path.dirname(""))
         if len(sys.argv) > 1:
             try:
-                opts, args = getopt(sys.argv[1:], "", ["arch=", "fltype=", "srcPath=", "inImage=", "outImage=", "image_type=", "memory=", "lk", "skip_4k_nand", "atf", "qcn6122", "multi_wifi_fw", "flash_size="])
+                opts, args = getopt(sys.argv[1:], "", ["arch=", "fltype=", "srcPath=", "inImage=", "outImage=", "image_type=", "memory=", "lk", "skip_4k_nand", "atf", "qcn6122", "multi_wifi_fw", "flash_size=", "combine_rootfs"])
             except GetoptError as e:
                 raise UsageError(e.msg)
 
@@ -2640,6 +2655,9 @@ class ArgParser(object):
 
                 elif option == "--flash_size":
                     flash_size = "-" + value
+
+                elif option == "--combine_rootfs":
+                    combine_rootfs = True
 
 #Verify Arguments passed by user
 
@@ -2707,6 +2725,9 @@ class ArgParser(object):
         print("  --lk \t\tReplace u-boot with lkboot for appsbl")
         print("  --flash_size \tFlash size")
         print("  --atf \t\tReplace tz with atf for QSEE partition")
+        print("  --combine_rootfs \tPartition tables were generated with rootfs_1 merged into rootfs,")
+        print(" \t\tso skip rootfs_1 entries")
+        print(" \t\tThis Argument does not take any value")
         print("  --skip_4k_nand \tskip generating 4k nand images")
         print(" \t\tThis Argument does not take any value")
         print("Pack Version: %s" % version)
