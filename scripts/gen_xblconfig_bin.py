@@ -104,8 +104,9 @@ def update_CDT_segment(xbl_cfg_file_path, CDT_path):
         return -1
 
 
-def generate_rdp_dts(base_dts_path, board_name, ddr_type, boot_freq, output_dir, arch_name):
-    """Generate RDP-specific DTS file with board-specific DDR frequency.
+def generate_rdp_dts(base_dts_path, board_name, ddr_type, boot_freq,
+                     gpio_freq_limit_enable, output_dir, arch_name):
+    """Generate RDP-specific DTS file with board-specific DDR configuration.
 
     Reads the base DTS template, substitutes only the boot frequency
     corresponding to ddr_type (e.g. 'DDR3', 'DDR4', 'DDR5'),
@@ -121,6 +122,12 @@ def generate_rdp_dts(base_dts_path, board_name, ddr_type, boot_freq, output_dir,
     freq_key = ddr_type.lower() + '_boot_freq'
     content = re.sub(r'({}\s*=\s*<)\d+(>)'.format(freq_key),
                      r'\g<1>' + str(boot_freq) + r'\g<2>', content)
+
+    content = re.sub(
+        r'(ddr_gpio_freq_limit_enable\s*=\s*<)\d+(>)',
+        r'\g<1>' + str(1 if gpio_freq_limit_enable else 0) + r'\g<2>',
+        content
+    )
 
     rdp_dts_name = "qc-cust-{}-1.0_{}.dts".format(arch_name, board_name)
     rdp_dts_path = os.path.join(output_dir, rdp_dts_name)
@@ -326,11 +333,32 @@ def main():
                         ddr_type = "DDR4"
                         boot_freq = default_ddr4_freq
 
+                    gpio_limit_elem = entry.find(".//ddr_gpio_freq_limit_enable")
+                    gpio_limit_enable = 0
+
+                    if gpio_limit_elem is not None:
+                        try:
+                            gpio_limit_enable = int(gpio_limit_elem.text)
+                        except (TypeError, ValueError):
+                            print("WARNING: Invalid ddr_gpio_freq_limit_enable for board '{0}'. Using 0."
+                                  .format(board.text))
+
+                    if gpio_limit_enable not in (0, 1):
+                        print("WARNING: ddr_gpio_freq_limit_enable for board '{0}' must be 0 or 1. Using 0."
+                              .format(board.text))
+                        gpio_limit_enable = 0
+
                     print("Generating RDP-specific DTS for {0} ({1}={2} KHz)".format(
                         board.text, ddr_type, boot_freq))
 
                     rdp_dts_path, rdp_dts_name = generate_rdp_dts(
-                        dts_file, board.text, ddr_type, boot_freq, srcDir, ARCH_NAME)
+                        dts_file,
+                        board.text,
+                        ddr_type,
+                        boot_freq,
+                        gpio_limit_enable,
+                        srcDir,
+                        ARCH_NAME)
                     rdp_dtb_name = rdp_dts_name.replace('.dts', '.dtb')
                     rdp_dtb_path = os.path.join(srcDir, rdp_dtb_name)
 
