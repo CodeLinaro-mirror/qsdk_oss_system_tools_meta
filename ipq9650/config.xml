@@ -163,6 +163,7 @@ SPDX-License-Identifier: ISC
 			<machid>0x8090000</machid>
 			<board>RDP488</board>
 			<memory>1024M32_DDR5</memory>
+			<memory_16bit_ddr-default>1024M16_DDR5</memory_16bit_ddr-default>
 			<memory_2048>1024M32_DDR5</memory_2048>
 			<ddr5_boot_freq>2800000</ddr5_boot_freq>
 			<layouts>default,vendor</layouts>
@@ -173,6 +174,11 @@ SPDX-License-Identifier: ISC
 						<qcconfig>qcconfig-RDP488_1024M32_DDR5.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
+				<profile-16bit_ddr-default layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-RDP488_1024M16_DDR5.elf</qcconfig>
+					</bootldr_components>
+				</profile-16bit_ddr-default>
 				<profile-2048 layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-RDP488_1024M32_DDR5_LM2048.elf</qcconfig>
@@ -189,6 +195,7 @@ SPDX-License-Identifier: ISC
 			<machid>0x8090001</machid>
 			<board>RDP506</board>
 			<memory>1024M32_DDR5</memory>
+			<memory_16bit_ddr-default>1024M16_DDR5</memory_16bit_ddr-default>
 			<memory_2048>1024M32_DDR5</memory_2048>
 			<ddr5_boot_freq>2800000</ddr5_boot_freq>
 			<layouts>default,vendor</layouts>
@@ -199,6 +206,11 @@ SPDX-License-Identifier: ISC
 						<qcconfig>qcconfig-RDP506_1024M32_DDR5.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
+				<profile-16bit_ddr-default layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-RDP506_1024M16_DDR5.elf</qcconfig>
+					</bootldr_components>
+				</profile-16bit_ddr-default>
 				<profile-2048 layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-RDP506_1024M32_DDR5_LM2048.elf</qcconfig>
@@ -210,6 +222,7 @@ SPDX-License-Identifier: ISC
 			<machid>0x8090002</machid>
 			<board>RDP507</board>
 			<memory>1024M32_DDR5</memory>
+			<memory_16bit_ddr-default>1024M16_DDR5</memory_16bit_ddr-default>
 			<memory_2048>1024M32_DDR5</memory_2048>
 			<layouts>default,vendor</layouts>
 			<fw_override>
@@ -219,6 +232,11 @@ SPDX-License-Identifier: ISC
 						<qcconfig>qcconfig-RDP507_1024M32_DDR5.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
+				<profile-16bit_ddr-default layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-RDP507_1024M16_DDR5.elf</qcconfig>
+					</bootldr_components>
+				</profile-16bit_ddr-default>
 				<profile-2048 layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-RDP507_1024M32_DDR5_LM2048.elf</qcconfig>
@@ -235,6 +253,7 @@ SPDX-License-Identifier: ISC
 			<machid>0x8090003</machid>
 			<board>RDP525</board>
 			<memory>1024M32_DDR5</memory>
+			<memory_16bit_ddr-default>1024M16_DDR5</memory_16bit_ddr-default>
 			<memory_2048>1024M32_DDR5</memory_2048>
 			<ddr5_boot_freq>2800000</ddr5_boot_freq>
 			<layouts>default,vendor</layouts>
@@ -245,6 +264,11 @@ SPDX-License-Identifier: ISC
 						<qcconfig>qcconfig-RDP525_1024M32_DDR5.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
+				<profile-16bit_ddr-default layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-RDP525_1024M16_DDR5.elf</qcconfig>
+					</bootldr_components>
+				</profile-16bit_ddr-default>
 				<profile-2048 layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-RDP525_1024M32_DDR5_LM2048.elf</qcconfig>
@@ -261,6 +285,7 @@ SPDX-License-Identifier: ISC
 			<machid>0x8090004</machid>
 			<board>RDP529</board>
 			<memory>1024M32_DDR5</memory>
+			<memory_16bit_ddr-default>1024M16_DDR5</memory_16bit_ddr-default>
 			<memory_2048>1024M32_DDR5</memory_2048>
 			<layouts>default,vendor</layouts>
 			<fw_override>
@@ -270,6 +295,11 @@ SPDX-License-Identifier: ISC
 						<qcconfig>qcconfig-RDP529_1024M32_DDR5.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
+				<profile-16bit_ddr-default layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-RDP529_1024M16_DDR5.elf</qcconfig>
+					</bootldr_components>
+				</profile-16bit_ddr-default>
 				<profile-2048 layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-RDP529_1024M32_DDR5_LM2048.elf</qcconfig>
@@ -286,6 +316,7 @@ SPDX-License-Identifier: ISC
 			<machid>0x8090005</machid>
 			<board>RDP530</board>
 			<memory>1024M32_DDR5</memory>
+			<memory_16bit_ddr-default>1024M16_DDR5</memory_16bit_ddr-default>
 			<memory_2048>1024M32_DDR5</memory_2048>
 			<layouts>default,vendor</layouts>
 			<fw_override>
@@ -295,6 +326,11 @@ SPDX-License-Identifier: ISC
 						<qcconfig>qcconfig-RDP530_1024M32_DDR5.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
+				<profile-16bit_ddr-default layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-RDP530_1024M16_DDR5.elf</qcconfig>
+					</bootldr_components>
+				</profile-16bit_ddr-default>
 				<profile-2048 layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-RDP530_1024M32_DDR5_LM2048.elf</qcconfig>
@@ -311,6 +347,7 @@ SPDX-License-Identifier: ISC
 			<machid>0x8090006</machid>
 			<board>RDP532</board>
 			<memory>1024M32_DDR5</memory>
+			<memory_16bit_ddr-default>1024M16_DDR5</memory_16bit_ddr-default>
 			<memory_2048>1024M32_DDR5</memory_2048>
 			<layouts>default,vendor</layouts>
 			<fw_override>
@@ -320,6 +357,11 @@ SPDX-License-Identifier: ISC
 						<qcconfig>qcconfig-RDP532_1024M32_DDR5.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
+				<profile-16bit_ddr-default layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-RDP532_1024M16_DDR5.elf</qcconfig>
+					</bootldr_components>
+				</profile-16bit_ddr-default>
 				<profile-2048 layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-RDP532_1024M32_DDR5_LM2048.elf</qcconfig>
@@ -397,6 +439,7 @@ SPDX-License-Identifier: ISC
 			<machid>0x1090000</machid>
 			<board>DB-JU01</board>
 			<memory>1024M32_DDR5</memory>
+			<memory_16bit_ddr-default>1024M16_DDR5</memory_16bit_ddr-default>
 			<memory_2048>1024M32_DDR5</memory_2048>
 			<ddr5_boot_freq>2800000</ddr5_boot_freq>
 			<layouts>default,vendor</layouts>
@@ -407,6 +450,11 @@ SPDX-License-Identifier: ISC
 						<qcconfig>qcconfig-DB-JU01_1024M32_DDR5.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
+				<profile-16bit_ddr-default layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-DB-JU01_1024M16_DDR5.elf</qcconfig>
+					</bootldr_components>
+				</profile-16bit_ddr-default>
 				<profile-2048 layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-DB-JU01_1024M32_DDR5_LM2048.elf</qcconfig>
@@ -423,6 +471,7 @@ SPDX-License-Identifier: ISC
 			<machid>0x1090001</machid>
 			<board>DB-JU01-C1</board>
 			<memory>1024M32_DDR5</memory>
+			<memory_16bit_ddr-default>1024M16_DDR5</memory_16bit_ddr-default>
 			<memory_2048>1024M32_DDR5</memory_2048>
 			<ddr5_boot_freq>2800000</ddr5_boot_freq>
 			<layouts>default,vendor</layouts>
@@ -433,6 +482,11 @@ SPDX-License-Identifier: ISC
 						<qcconfig>qcconfig-DB-JU01-C1_1024M32_DDR5.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
+				<profile-16bit_ddr-default layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-DB-JU01-C1_1024M16_DDR5.elf</qcconfig>
+					</bootldr_components>
+				</profile-16bit_ddr-default>
 				<profile-2048 layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-DB-JU01-C1_1024M32_DDR5_LM2048.elf</qcconfig>
@@ -449,6 +503,7 @@ SPDX-License-Identifier: ISC
 			<machid>0x1090002</machid>
 			<board>DB-JU01-C2</board>
 			<memory>1024M32_DDR5</memory>
+			<memory_16bit_ddr-default>1024M16_DDR5</memory_16bit_ddr-default>
 			<memory_2048>1024M32_DDR5</memory_2048>
 			<ddr5_boot_freq>2800000</ddr5_boot_freq>
 			<layouts>default,vendor</layouts>
@@ -459,6 +514,11 @@ SPDX-License-Identifier: ISC
 						<qcconfig>qcconfig-DB-JU01-C2_1024M32_DDR5.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
+				<profile-16bit_ddr-default layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-DB-JU01-C2_1024M16_DDR5.elf</qcconfig>
+					</bootldr_components>
+				</profile-16bit_ddr-default>
 				<profile-2048 layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-DB-JU01-C2_1024M32_DDR5_LM2048.elf</qcconfig>
