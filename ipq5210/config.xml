@@ -418,6 +418,32 @@ SPDX-License-Identifier: ISC
 			</fw_override>
 		</entry>
 		<entry>
+			<machid>0x8080205</machid>
+			<board>RDP535</board>
+			<memory>512M16_DDR4</memory>
+			<ddr4_boot_freq>1600000</ddr4_boot_freq>
+			<layouts>default,vendor</layouts>
+			<fw_override>
+				<wifi_fw image="wifi_fw_qcn9589_v1_qcn9625_combined_v1_v2_squashfs.img" vol_size="12288KiB"/>
+				<profile-256 layouts="default,vendor">
+					<bootldr_components>
+						<optee>tee-raw_lm.mbn</optee>
+						<qcconfig>qcconfig-RDP535_512M16_DDR4_LM256.elf</qcconfig>
+					</bootldr_components>
+				</profile-256>
+				<profile-512 layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-RDP535_512M16_DDR4_LM512.elf</qcconfig>
+					</bootldr_components>
+				</profile-512>
+				<profile-default layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-RDP535_512M16_DDR4.elf</qcconfig>
+					</bootldr_components>
+				</profile-default>
+			</fw_override>
+		</entry>
+		<entry>
 			<machid>0x8080300</machid>
 			<board>RDP505</board>
 			<memory>256M16_DDR3</memory>
