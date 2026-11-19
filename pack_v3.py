@@ -104,6 +104,7 @@ soc_hw_versions["ipq5210"] = { 0xE0030100, 0xE0030101, 0xE0030102 };
 soc_hw_versions["ipq9650"] = { 0xE0020100, 0xE0020200 };
 soc_hw_versions["ipq5610"] = { 0xE0040100 };
 combined_soc = False
+combine_rootfs = False
 
 # Required bootldr components per architecture.
 # All arches need qclib, tfa_bl31, uboot, optee as a baseline.
@@ -1213,6 +1214,12 @@ class Pack(object):
                         erase_only = "false"
 
                     pinfo = self.__get_part_info(pname)
+                    # --combine_rootfs merges rootfs_1 into rootfs in the generated
+                    # partition table while the source XML still lists it.
+                    # Do not try to map this merged entry into the flash image.
+                    if combine_rootfs and pname.lower().replace("0:", "") == "rootfs_1":
+                        print("Skipping rootfs_1; it is merged into rootfs (--combine_rootfs)")
+                        continue
                     psize = pinfo.length * flinfo.blocksize
                     ptype = ftype
                     if ftype == "nor-gpt" and pinfo.which_flash == 1:
@@ -1369,6 +1376,12 @@ class Pack(object):
                     erase_only = "false"
 
                 pinfo = self.__get_part_info(pname)
+                # --combine_rootfs merges rootfs_1 into rootfs in the generated
+                # partition table while the source XML still lists it.
+                # Do not try to map this merged entry into the flash image.
+                if combine_rootfs and pname.lower().replace("0:", "") == "rootfs_1":
+                    print("Skipping rootfs_1; it is merged into rootfs (--combine_rootfs)")
+                    continue
                 psize = pinfo.length
                 if ftype in [ "nand" , "nand-4k" ] or pinfo.which_flash == 1:
                     ptype = "nand"
@@ -2205,6 +2218,7 @@ class ArgParser(object):
         global split_by_rdp
         global bootldr_only
         global combined_soc
+        global combine_rootfs
         skip_test = False
 
         """Start the parsing process, and populate members with parsed value.
@@ -2215,7 +2229,7 @@ class ArgParser(object):
         cdir = os.path.abspath(os.path.dirname(""))
         if len(sys.argv) > 1:
             try:
-                opts, args = getopt(sys.argv[1:], "", ["arch=", "fltype=", "srcPath=", "inImage=", "outImage=", "image_type=", "memory=", "img_suffix=", "skip_4k_nand", "atf", "flayout=", "split_by_rdp", "bootldr", "combined_soc"])
+                opts, args = getopt(sys.argv[1:], "", ["arch=", "fltype=", "srcPath=", "inImage=", "outImage=", "image_type=", "memory=", "img_suffix=", "skip_4k_nand", "atf", "flayout=", "split_by_rdp", "bootldr", "combined_soc", "combine_rootfs"])
             except GetoptError as e:
                 raise UsageError(e.msg)
 
@@ -2261,6 +2275,9 @@ class ArgParser(object):
 
                 elif option =="--combined_soc":
                     combined_soc = "true"
+
+                elif option =="--combine_rootfs":
+                    combine_rootfs = True
             # Verify Arguments passed by user
             # Verify arch type
             if ARCH_NAME not in supported_arch:
@@ -2329,6 +2346,9 @@ class ArgParser(object):
         print("  --flayout \tGenerate single image with respect to flash layout")
         print("  --bootldr \tGenerate only bootloader images without full single image")
         print(" \t\tThis option does not require --outImage to be specified\n")
+        print("  --combine_rootfs \tPartition tables were generated with rootfs_1 merged into rootfs,")
+        print(" \t\tso skip rootfs_1 entries")
+        print(" \t\tThis option does not take any value\n")
         print("Pack Version: %s" % version)
 
 def main():

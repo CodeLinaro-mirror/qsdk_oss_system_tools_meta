@@ -18,6 +18,14 @@ Nor_Params = namedtuple("Nor_Params", "pagesize pages_per_block total_blocks")
 Nand_Params = namedtuple("nand_Params", "pagesize pages_per_block total_blocks")
 emmc_layout = [ "user_", "boot0_", "boot1_", "rpmb_", "gpp1_", "gpp2_", "gpp3_", "gpp4_"]
 outputdir = ""
+combine_rootfs = False
+
+
+def run_partition_generator(tool, args):
+    command = ['python', tool] + args
+    if combine_rootfs:
+        command.append('--combine_rootfs')
+    return subprocess.Popen(command, cwd=outputdir)
 
 def process_nand_device(pagesize, pages_per_block, total_blocks, entry, nand_type, nand_layout):
 
@@ -122,8 +130,7 @@ def process_nand_device(pagesize, pages_per_block, total_blocks, entry, nand_typ
     print('\tPartition info: ' + nand_partition)
 
     print('\tCreating user partition')
-    prc = subprocess.Popen(['python', mbn_gen, nand_partition,
-                    nanduserbin], cwd=outputdir)
+    prc = run_partition_generator(mbn_gen, [nand_partition, nanduserbin])
     prc.wait()
     if prc.returncode != 0:
         print('ERROR: unable to create user partition')
@@ -294,8 +301,7 @@ def process_nor(config_path, flash_type):
                         + str(nor_parts.total_blocks) + ', partition info: ' + nor_partition)
 
             print('\tCreating user partition')
-            prc = subprocess.Popen(['python', mbn_gen, nor_partition,
-                                    noruserbin], cwd=outputdir)
+            prc = run_partition_generator(mbn_gen, [nor_partition, noruserbin])
             prc.wait()
             if prc.returncode != 0:
                 print('ERROR: unable to create user partition')
@@ -357,8 +363,7 @@ def process_nor(config_path, flash_type):
             + str(nor_parts.total_blocks) + ', partition info: ' + nor_partition)
 
     print('\tCreating user partition')
-    prc = subprocess.Popen(['python', mbn_gen, nor_partition,
-                        noruserbin], cwd=outputdir)
+    prc = run_partition_generator(mbn_gen, [nor_partition, noruserbin])
     prc.wait()
     if prc.returncode != 0:
         print('ERROR: unable to create user partition')
@@ -495,8 +500,7 @@ def process_norplusnand_device(nor_pagesize, nor_pages_per_block, nor_total_bloc
     print('\tPartition info: ' + norplusnand_partition)
 
     print('\tCreating user partition')
-    prc = subprocess.Popen(['python', mbn_gen, norplusnand_partition,
-                            norplusnanduserbin], cwd=outputdir)
+    prc = run_partition_generator(mbn_gen, [norplusnand_partition, norplusnanduserbin])
     prc.wait()
     if prc.returncode != 0:
         print('ERROR: unable to create user partition')
@@ -697,7 +701,7 @@ def process_nor_gpt(config_path, flash_type):
                 print('\tPath: ' + outputdir)
 
                 print('\tCreating ' + rawprogram_fname + ' and ' + patch_fname)
-                prc = subprocess.Popen(['python', ptool, '-x', partition, '-p', physical_partition, '-d', nor_total_blocks], cwd=outputdir)
+                prc = run_partition_generator(ptool, ['-x', partition, '-p', physical_partition, '-d', nor_total_blocks])
                 prc.wait()
                 if prc.returncode != 0:
                     print('ERROR: unable to create rawprogram0.xml and patch0.xml')
@@ -804,7 +808,7 @@ def process_emmc(config_path, flash_type):
 
                 print('\tCreating ' + rawprogram_fname + ' and ' + patch_fname)
 
-                prc = subprocess.Popen(['python', ptool, '-x', emmc_partition, '-p', physical_partition, '-d', total_blocks, '-l', gpt_out_prefix], cwd=outputdir)
+                prc = run_partition_generator(ptool, ['-x', emmc_partition, '-p', physical_partition, '-d', total_blocks, '-l', gpt_out_prefix])
                 prc.wait()
                 if prc.returncode != 0:
                     print('ERROR: unable to create rawprogram0.xml and patch0.xml')
@@ -869,7 +873,7 @@ def process_emmc(config_path, flash_type):
     print('\temmc path: ' + outputdir)
 
     print('\tCreating rawprogram0.xml and patch0.xml')
-    prc = subprocess.Popen(['python', ptool, '-x', emmc_partition], cwd=outputdir)
+    prc = run_partition_generator(ptool, ['-x', emmc_partition])
     prc.wait()
     if prc.returncode != 0:
         print('ERROR: unable to create rawprogram0.xml and patch0.xml')
@@ -909,7 +913,7 @@ def process_emmc(config_path, flash_type):
         print('Start creating System partition for qcn9224\n')
 
         print('\tCreating rawprogram2.xml and patch2.xml')
-        prc = subprocess.Popen(['python', ptool, '-x', emmc_partition, '-p', '2'], cwd=outputdir)
+        prc = run_partition_generator(ptool, ['-x', emmc_partition, '-p', '2'])
         prc.wait()
         if prc.returncode != 0:
             print('ERROR: unable to create rawprogram2.xml and patch2.xml')
@@ -1002,8 +1006,7 @@ def process_norplusemmc_device(nor_pagesize, nor_pages_per_block, nor_total_bloc
             + str(nor_parts.total_blocks) + ', partition info: ' + norplusemmc_partition)
 
     print('\tCreating user partition')
-    prc = subprocess.Popen(['python', mbn_gen, norplusemmc_partition,
-                            norplusemmcuserbin], cwd=outputdir)
+    prc = run_partition_generator(mbn_gen, [norplusemmc_partition, norplusemmcuserbin])
     prc.wait()
     if prc.returncode != 0:
         print('ERROR: unable to create user partition')
@@ -1099,7 +1102,7 @@ def process_norplusemmc(config_path, flash_type):
                 print('\tPath: ' + outputdir)
 
                 print('\tCreating ' + rawprogram_fname + ' and ' + patch_fname)
-                prc = subprocess.Popen(['python', ptool, '-x', emmc_partition, '-p', physical_partition], cwd=outputdir)
+                prc = run_partition_generator(ptool, ['-x', emmc_partition, '-p', physical_partition])
                 prc.wait()
                 if prc.returncode != 0:
                     print('ERROR: unable to create rawprogram0.xml and patch0.xml')
@@ -1173,7 +1176,7 @@ def process_norplusemmc(config_path, flash_type):
         return -1
 
     print('\tCreating rawprogram1.xml and patch1.xml')
-    prc = subprocess.Popen(['python', ptool, '-x', emmc_partition, '-p', '1'], cwd=outputdir)
+    prc = run_partition_generator(ptool, ['-x', emmc_partition, '-p', '1'])
     prc.wait()
     if prc.returncode != 0:
         print('ERROR: unable to create rawprogram1.xml and patch1.xml')
@@ -1211,7 +1214,7 @@ def process_norplusemmc(config_path, flash_type):
         print('Start creating System partition for qcn9224\n')
 
         print('\tCreating rawprogram3.xml and patch3.xml')
-        prc = subprocess.Popen(['python', ptool, '-x', emmc_partition, '-p', '3'], cwd=outputdir)
+        prc = run_partition_generator(ptool, ['-x', emmc_partition, '-p', '3'])
         prc.wait()
         if prc.returncode != 0:
             print('ERROR: unable to create rawprogram3.xml and patch3.xml')
@@ -1255,6 +1258,7 @@ def main():
     global outputdir
     global flash_size
     global total_blocks
+    global combine_rootfs
     flash_size = ""
 
     funcdict = {
@@ -1271,7 +1275,7 @@ def main():
 
     if len(sys.argv) > 1:
         try:
-            opts, args = getopt(sys.argv[1:], "c:f:o:s:t:")
+            opts, args = getopt(sys.argv[1:], "c:f:o:s:t:", ["combine_rootfs"])
         except GetoptError as e:
             print("Configuration xml, flash type and output path are needed to generate cdt files")
             raise
@@ -1289,6 +1293,8 @@ def main():
             if option == "-s":
                 if value != "":
                     flash_size = "-" + value
+            if option == "--combine_rootfs":
+                combine_rootfs = True
     else:
         print("Configuration xml, flash type and output path are needed to generate cdt files")
 

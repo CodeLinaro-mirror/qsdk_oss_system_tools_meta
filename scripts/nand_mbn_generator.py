@@ -6,6 +6,8 @@
 import re
 import sys
 import ast
+import xml.etree.ElementTree as ET
+from getopt import getopt, GetoptError
 
 c_file_name = "boot_cdt_array.c"
 debug = True
@@ -16,6 +18,15 @@ if len(sys.argv) < 3:
 
 filename = sys.argv[1]
 bin_file_name = sys.argv[2]
+combine_rootfs = False
+try:
+    opts, args = getopt(sys.argv[3:], "", ["combine_rootfs"])
+except GetoptError as error:
+    print(str(error))
+    sys.exit(1)
+for option, value in opts:
+    if option == "--combine_rootfs":
+        combine_rootfs = True
 token_stack = []
 ignore_tags = ['comment', 'img_name', 'layout', 'image_type']
 xml_comment_tag = '!--'
@@ -147,6 +158,32 @@ def write_bin_file(filename, data):
     fp.close()
 
 file_string = open(filename, 'r').read()
+if combine_rootfs:
+    tree = ET.parse(filename)
+    root = tree.getroot()
+    combined_count = 0
+    for parent in root.iter():
+        partitions = [child for child in list(parent) if child.tag == "partition"]
+        rootfs = None
+        rootfs_1_entries = []
+        for partition in partitions:
+            name_element = partition.find("name")
+            name = name_element.text.strip() if name_element is not None and name_element.text else ""
+            if name == "rootfs":
+                rootfs = partition
+            elif name == "rootfs_1":
+                rootfs_1_entries.append(partition)
+        for rootfs_1 in rootfs_1_entries:
+            rootfs_size = rootfs.find("size_kb") if rootfs is not None else None
+            rootfs_1_size = rootfs_1.find("size_kb")
+            if rootfs_size is None or rootfs_1_size is None or not rootfs_size.text or not rootfs_1_size.text:
+                raise ValueError("Cannot combine rootfs_1 size into rootfs in " + filename)
+            rootfs_size.text = str(int(rootfs_size.text) + int(rootfs_1_size.text))
+            parent.remove(rootfs_1)
+            combined_count += 1
+    if combined_count:
+        file_string = ET.tostring(root, encoding="unicode", short_empty_elements=False)
+        print("Combined %d rootfs_1 partition(s) into rootfs from %s" % (combined_count, filename))
 file_string = re.sub(r'>\s+', ">", file_string)
 file_string = re.sub(r'\s+<', "<", file_string)
 file_string = clean_string(file_string)

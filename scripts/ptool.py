@@ -36,6 +36,7 @@ MinSectorsNeeded        = 0
 
 AvailablePartitions = {}
 XMLFile = "module_common.py"
+combine_rootfs = False
 
 ExtendedPartitionBegins= 0
 instructions           = []
@@ -922,6 +923,25 @@ def ParseXML(XMLFile):
     global OutputToCreate,NumPhyPartitions, PartitionCollection, PhyPartition,MinSectorsNeeded,SECTOR_SIZE_IN_BYTES
 
     root = ET.parse( XMLFile )
+
+    if combine_rootfs:
+        xml_root = root.getroot()
+        parents = dict((child, parent) for parent in xml_root.iter() for child in list(parent))
+        for element in list(xml_root.iter("partition")):
+            if element.get("label") == "rootfs_1":
+                parent = parents.get(element)
+                rootfs = None
+                if parent is not None:
+                    for sibling in list(parent):
+                        if sibling.tag == "partition" and sibling.get("label") == "rootfs":
+                            rootfs = sibling
+                            break
+                if rootfs is None or not rootfs.get("size_in_kb") or not element.get("size_in_kb"):
+                    PrintBigError("Cannot combine rootfs_1 into rootfs in %s" % XMLFile)
+                rootfs.set("size_in_kb", str(int(rootfs.get("size_in_kb")) + int(element.get("size_in_kb"))))
+                if parent is not None:
+                    parent.remove(element)
+                    print("Combining rootfs_1 size into rootfs from %s" % XMLFile)
 
     #Create an iterator
     iter = root.iter()
@@ -2071,7 +2091,7 @@ if len(sys.argv) < 2:
 print("\nCWD: ", os.getcwd(), "\n")
 
 try:
-    opts, args = getopt.getopt(sys.argv[1:], "x:f:p:s:t:g:k:v:d:l:", ["xml=", "format=", "partition=", "search_path=", "location=", "sequentialguid=", "use128partitions=", "verbose=", "total_blocks=", "ftype_layout="])
+    opts, args = getopt.getopt(sys.argv[1:], "x:f:p:s:t:g:k:v:d:l:", ["xml=", "format=", "partition=", "search_path=", "location=", "sequentialguid=", "use128partitions=", "verbose=", "total_blocks=", "ftype_layout=", "combine_rootfs"])
 except getopt.GetoptError as err:
     # print help information and exit:
     print(str(err)) # will print something like "option -a not recognized"
@@ -2155,6 +2175,8 @@ for o, a in opts:
     elif o in ("-l", "--ftype_layout"):
         UsingGetOpts = True
         ftype_layout = a
+    elif o == "--combine_rootfs":
+        combine_rootfs = True
     else:
         print("o=",o)
         assert False, "unhandled option"
