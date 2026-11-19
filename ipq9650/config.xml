@@ -226,7 +226,7 @@ SPDX-License-Identifier: ISC
 			<memory_2048>1024M32_DDR5</memory_2048>
 			<layouts>default,vendor</layouts>
 			<fw_override>
-				<wifi_fw image="wifi_fw_qcn9589_v1_qcn9625_combined_v1_v2_squashfs.img" vol_size="12288KiB"/>
+				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_qcn9625_combined_v1_v2_squashfs.img" vol_size="15360KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-RDP507_1024M32_DDR5.elf</qcconfig>
@@ -258,7 +258,7 @@ SPDX-License-Identifier: ISC
 			<ddr5_boot_freq>2800000</ddr5_boot_freq>
 			<layouts>default,vendor</layouts>
 			<fw_override>
-				<wifi_fw image="wifi_fw_qcn9589_v1_qcn9625_combined_v1_v2_squashfs.img" vol_size="12288KiB"/>
+				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_qcn9625_combined_v1_v2_squashfs.img" vol_size="15360KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-RDP525_1024M32_DDR5.elf</qcconfig>
@@ -402,7 +402,7 @@ SPDX-License-Identifier: ISC
 			<ddr5_boot_freq>2800000</ddr5_boot_freq>
 			<layouts>default,vendor</layouts>
 			<fw_override>
-				<wifi_fw image="wifi_fw_qcn9589_v1_qcn9625_combined_v1_v2_squashfs.img" vol_size="12288KiB"/>
+				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_qcn9625_combined_v1_v2_squashfs.img" vol_size="15360KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-RDP490_2048M32_DDR5.elf</qcconfig>
@@ -422,7 +422,7 @@ SPDX-License-Identifier: ISC
 			<ddr4_boot_freq>1600000</ddr4_boot_freq>
 			<layouts>default,vendor</layouts>
 			<fw_override>
-				<wifi_fw image="wifi_fw_qcn9589_v1_qcn9625_combined_v1_v2_squashfs.img" vol_size="12288KiB"/>
+				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_qcn9625_combined_v1_v2_squashfs.img" vol_size="15360KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-RDP491_256M32_DDR4.elf</qcconfig>
@@ -444,7 +444,7 @@ SPDX-License-Identifier: ISC
 			<ddr5_boot_freq>2800000</ddr5_boot_freq>
 			<layouts>default,vendor</layouts>
 			<fw_override>
-				<wifi_fw image="wifi_fw_qcn9589_v1_qcn9625_combined_v1_v2_squashfs.img" vol_size="12288KiB"/>
+				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_qcn9625_combined_v1_v2_squashfs.img" vol_size="15360KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-DB-JU01_1024M32_DDR5.elf</qcconfig>
@@ -476,7 +476,7 @@ SPDX-License-Identifier: ISC
 			<ddr5_boot_freq>2800000</ddr5_boot_freq>
 			<layouts>default,vendor</layouts>
 			<fw_override>
-				<wifi_fw image="wifi_fw_qcn9589_v1_qcn9625_combined_v1_v2_squashfs.img" vol_size="12288KiB"/>
+				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_qcn9625_combined_v1_v2_squashfs.img" vol_size="15360KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-DB-JU01-C1_1024M32_DDR5.elf</qcconfig>
@@ -508,7 +508,7 @@ SPDX-License-Identifier: ISC
 			<ddr5_boot_freq>2800000</ddr5_boot_freq>
 			<layouts>default,vendor</layouts>
 			<fw_override>
-				<wifi_fw image="wifi_fw_qcn9589_v1_qcn9625_combined_v1_v2_squashfs.img" vol_size="12288KiB"/>
+				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_qcn9625_combined_v1_v2_squashfs.img" vol_size="15360KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-DB-JU01-C2_1024M32_DDR5.elf</qcconfig>
@@ -538,7 +538,7 @@ SPDX-License-Identifier: ISC
 			<ddr4_boot_freq>1600000</ddr4_boot_freq>
 			<layouts>default,vendor</layouts>
 			<fw_override>
-				<wifi_fw image="wifi_fw_qcn9589_v1_qcn9625_combined_v1_v2_squashfs.img" vol_size="12288KiB"/>
+				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_qcn9625_combined_v1_v2_squashfs.img" vol_size="15360KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-DB-JU02_256M32_DDR4.elf</qcconfig>
@@ -559,7 +559,7 @@ SPDX-License-Identifier: ISC
 			<ddr5_boot_freq>2800000</ddr5_boot_freq>
 			<layouts>default,vendor</layouts>
 			<fw_override>
-				<wifi_fw image="wifi_fw_qcn9589_v1_qcn9625_combined_v1_v2_squashfs.img" vol_size="12288KiB"/>
+				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_qcn9625_combined_v1_v2_squashfs.img" vol_size="15360KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-TB-JU01.1_4096M32_DDR5.elf</qcconfig>
