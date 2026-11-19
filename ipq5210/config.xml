@@ -450,7 +450,7 @@ SPDX-License-Identifier: ISC
 			<ddr4_boot_freq>1200000</ddr4_boot_freq>
 			<layouts>default,vendor</layouts>
 			<fw_override>
-				<wifi_fw image="wifi_fw_qcn9589_squashfs.img" vol_size="7168KiB"/>
+				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_squashfs.img" vol_size="8192KiB"/>
 				<profile-256 layouts="default,vendor">
 					<bootldr_components>
 						<optee>tee-raw_lm.mbn</optee>
@@ -476,7 +476,7 @@ SPDX-License-Identifier: ISC
 			<ddr4_boot_freq>1200000</ddr4_boot_freq>
 			<layouts>default,vendor</layouts>
 			<fw_override>
-				<wifi_fw image="wifi_fw_qcn9589_squashfs.img" vol_size="7168KiB"/>
+				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_squashfs.img" vol_size="8192KiB"/>
 				<profile-256 layouts="default,vendor">
 					<bootldr_components>
 						<optee>tee-raw_lm.mbn</optee>
