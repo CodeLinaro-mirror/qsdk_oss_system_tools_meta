@@ -1508,6 +1508,11 @@ def main():
         elif arch == "ipq5610":
             mbn_version = "8"
 
+        # IPQ9650 V1 specific CDT update
+        if arch == "ipq9650" and mbn_version == "7":
+            os.system("sed -i '/zqndr_zdata/s/6686687/6688767/' " + cdir + "/ipq9650/cdt/*DDR5.xml")
+            print("Updated CDT parameter for IPQ9650 MBN v7 compatibility")
+
         if to_generate_cdt == "true":
             if gen_cdt() != 0:
                 return -1
