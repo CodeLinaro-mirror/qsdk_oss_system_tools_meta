@@ -378,6 +378,7 @@ SPDX-License-Identifier: ISC
 			<machid>0x8090100</machid>
 			<board>RDP489</board>
 			<memory>256M32_DDR4</memory>
+			<memory_2048>512M32_DDR4</memory_2048>
 			<ddr4_boot_freq>1600000</ddr4_boot_freq>
 			<layouts>default,vendor</layouts>
 			<fw_override>
@@ -392,6 +393,11 @@ SPDX-License-Identifier: ISC
 						<qcconfig>qcconfig-RDP489_256M32_DDR4_LM512.elf</qcconfig>
 					</bootldr_components>
 				</profile-512>
+				<profile-2048 layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-RDP489_512M32_DDR4_LM2048.elf</qcconfig>
+					</bootldr_components>
+				</profile-2048>
 			</fw_override>
 		</entry>
 		<entry>
@@ -419,6 +425,7 @@ SPDX-License-Identifier: ISC
 			<machid>0x8090300</machid>
 			<board>RDP491</board>
 			<memory>256M32_DDR4</memory>
+			<memory_2048>512M32_DDR4</memory_2048>
 			<ddr4_boot_freq>1600000</ddr4_boot_freq>
 			<layouts>default,vendor</layouts>
 			<fw_override>
@@ -433,6 +440,11 @@ SPDX-License-Identifier: ISC
 						<qcconfig>qcconfig-RDP491_256M32_DDR4_LM512.elf</qcconfig>
 					</bootldr_components>
 				</profile-512>
+				<profile-2048 layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-RDP491_512M32_DDR4_LM2048.elf</qcconfig>
+					</bootldr_components>
+				</profile-2048>
 			</fw_override>
 		</entry>
 		<entry>
@@ -535,6 +547,7 @@ SPDX-License-Identifier: ISC
 			<machid>0x1090100</machid>
 			<board>DB-JU02</board>
 			<memory>256M32_DDR4</memory>
+			<memory_2048>512M32_DDR4</memory_2048>
 			<ddr4_boot_freq>1600000</ddr4_boot_freq>
 			<layouts>default,vendor</layouts>
 			<fw_override>
@@ -549,6 +562,11 @@ SPDX-License-Identifier: ISC
 						<qcconfig>qcconfig-DB-JU02_256M32_DDR4_LM512.elf</qcconfig>
 					</bootldr_components>
 				</profile-512>
+				<profile-2048 layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-DB-JU02_512M32_DDR4_LM2048.elf</qcconfig>
+					</bootldr_components>
+				</profile-2048>
 			</fw_override>
 		</entry>
 		<entry>
