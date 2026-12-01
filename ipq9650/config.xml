@@ -171,7 +171,8 @@ SPDX-License-Identifier: ISC
 				<wifi_fw image="wifi_fw_qcn9625_combined_v1_v2_squashfs.img" vol_size="10240KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
-						<qcconfig>qcconfig-RDP488_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="64">qcconfig-RDP488_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="32">qcconfig-RDP488_1024M32_DDR5_LM2048.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
 				<profile-16bit_ddr-default layouts="default,vendor">
@@ -203,7 +204,8 @@ SPDX-License-Identifier: ISC
 				<wifi_fw image="wifi_fw_qcn9625_combined_v1_v2_squashfs.img" vol_size="10240KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
-						<qcconfig>qcconfig-RDP506_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="64">qcconfig-RDP506_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="32">qcconfig-RDP506_1024M32_DDR5_LM2048.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
 				<profile-16bit_ddr-default layouts="default,vendor">
@@ -229,7 +231,8 @@ SPDX-License-Identifier: ISC
 				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_qcn9625_combined_v1_v2_squashfs.img" vol_size="15360KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
-						<qcconfig>qcconfig-RDP507_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="64">qcconfig-RDP507_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="32">qcconfig-RDP507_1024M32_DDR5_LM2048.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
 				<profile-16bit_ddr-default layouts="default,vendor">
@@ -261,7 +264,8 @@ SPDX-License-Identifier: ISC
 				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_qcn9625_combined_v1_v2_squashfs.img" vol_size="15360KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
-						<qcconfig>qcconfig-RDP525_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="64">qcconfig-RDP525_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="32">qcconfig-RDP525_1024M32_DDR5_LM2048.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
 				<profile-16bit_ddr-default layouts="default,vendor">
@@ -292,7 +296,8 @@ SPDX-License-Identifier: ISC
 				<wifi_fw image="wifi_fw_qcn9625_combined_v1_v2_squashfs.img" vol_size="10240KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
-						<qcconfig>qcconfig-RDP529_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="64">qcconfig-RDP529_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="32">qcconfig-RDP529_1024M32_DDR5_LM2048.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
 				<profile-16bit_ddr-default layouts="default,vendor">
@@ -323,7 +328,8 @@ SPDX-License-Identifier: ISC
 				<wifi_fw image="wifi_fw_qcn9625_combined_v1_v2_squashfs.img" vol_size="10240KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
-						<qcconfig>qcconfig-RDP530_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="64">qcconfig-RDP530_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="32">qcconfig-RDP530_1024M32_DDR5_LM2048.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
 				<profile-16bit_ddr-default layouts="default,vendor">
@@ -354,7 +360,8 @@ SPDX-License-Identifier: ISC
 				<wifi_fw image="wifi_fw_qcn9625_combined_v1_v2_squashfs.img" vol_size="10240KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
-						<qcconfig>qcconfig-RDP532_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="64">qcconfig-RDP532_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="32">qcconfig-RDP532_1024M32_DDR5_LM2048.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
 				<profile-16bit_ddr-default layouts="default,vendor">
@@ -411,7 +418,8 @@ SPDX-License-Identifier: ISC
 				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_qcn9625_combined_v1_v2_squashfs.img" vol_size="15360KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
-						<qcconfig>qcconfig-RDP490_2048M32_DDR5.elf</qcconfig>
+						<qcconfig mode="64">qcconfig-RDP490_2048M32_DDR5.elf</qcconfig>
+						<qcconfig mode="32">qcconfig-RDP490_2048M32_DDR5_LM2048.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
 				<profile-2048 layouts="default,vendor">
@@ -459,7 +467,8 @@ SPDX-License-Identifier: ISC
 				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_qcn9625_combined_v1_v2_squashfs.img" vol_size="15360KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
-						<qcconfig>qcconfig-DB-JU01_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="64">qcconfig-DB-JU01_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="32">qcconfig-DB-JU01_1024M32_DDR5_LM2048.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
 				<profile-16bit_ddr-default layouts="default,vendor">
@@ -491,7 +500,8 @@ SPDX-License-Identifier: ISC
 				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_qcn9625_combined_v1_v2_squashfs.img" vol_size="15360KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
-						<qcconfig>qcconfig-DB-JU01-C1_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="64">qcconfig-DB-JU01-C1_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="32">qcconfig-DB-JU01-C1_1024M32_DDR5_LM2048.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
 				<profile-16bit_ddr-default layouts="default,vendor">
@@ -523,7 +533,8 @@ SPDX-License-Identifier: ISC
 				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_qcn9625_combined_v1_v2_squashfs.img" vol_size="15360KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
-						<qcconfig>qcconfig-DB-JU01-C2_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="64">qcconfig-DB-JU01-C2_1024M32_DDR5.elf</qcconfig>
+						<qcconfig mode="32">qcconfig-DB-JU01-C2_1024M32_DDR5_LM2048.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
 				<profile-16bit_ddr-default layouts="default,vendor">
@@ -580,7 +591,8 @@ SPDX-License-Identifier: ISC
 				<wifi_fw image="wifi_fw_qcn9589_combined_v1_v2_qcn9625_combined_v1_v2_squashfs.img" vol_size="15360KiB"/>
 				<profile-default layouts="default,vendor">
 					<bootldr_components>
-						<qcconfig>qcconfig-TB-JU01.1_4096M32_DDR5.elf</qcconfig>
+						<qcconfig mode="64">qcconfig-TB-JU01.1_4096M32_DDR5.elf</qcconfig>
+						<qcconfig mode="32">qcconfig-TB-JU01.1_4096M32_DDR5_LM2048.elf</qcconfig>
 					</bootldr_components>
 				</profile-default>
 				<profile-2048 layouts="default,vendor">

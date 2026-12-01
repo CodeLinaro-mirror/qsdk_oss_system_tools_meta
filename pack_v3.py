@@ -2027,11 +2027,28 @@ class Pack(object):
         bootldr_section = root.find(".//data[@type='BOOTLDR_COMPONENTS']")
 
         if bootldr_section is not None:
-            # Get qclib, qcconfig, tfa_bl31, optee, shrm, and dcb components
-            for component_tag in ["qclib", "qcconfig", "tfa_bl31", "optee", "shrm", "dcb"]:
+            # Get qclib, tfa_bl31, optee, shrm, and dcb components
+            for component_tag in ["qclib", "tfa_bl31", "optee", "shrm", "dcb"]:
                 component = bootldr_section.find(".//%s" % component_tag)
                 if component is not None:
                     components[component_tag] = component.text
+
+            # Get qcconfig component based on mode (if mode attribute exists)
+            qcconfig_elements = bootldr_section.findall(".//qcconfig")
+            qcconfig_found = False
+            for qcconfig in qcconfig_elements:
+                mode_attr = qcconfig.get("mode")
+
+                # If mode attribute exists, check if it matches
+                if mode_attr:
+                    if mode_attr == mode:
+                        components["qcconfig"] = qcconfig.text
+                        qcconfig_found = True
+                        break
+                # If no mode attribute, use it as default
+                elif not qcconfig_found:
+                    components["qcconfig"] = qcconfig.text
+                    qcconfig_found = True
 
             # Get uboot component based on flash_type and mode
             uboot_elements = bootldr_section.findall(".//uboot")
