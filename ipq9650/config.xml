@@ -164,6 +164,7 @@ SPDX-License-Identifier: ISC
 			<board>RDP488</board>
 			<memory>1024M32_DDR5</memory>
 			<memory_16bit_ddr-default>1024M16_DDR5</memory_16bit_ddr-default>
+			<memory_16bit-in-32bit-ddr>1024M16_DDR5</memory_16bit-in-32bit-ddr>
 			<memory_2048>1024M32_DDR5</memory_2048>
 			<ddr5_boot_freq>2800000</ddr5_boot_freq>
 			<layouts>default,vendor</layouts>
@@ -180,6 +181,11 @@ SPDX-License-Identifier: ISC
 						<qcconfig>qcconfig-RDP488_1024M16_DDR5.elf</qcconfig>
 					</bootldr_components>
 				</profile-16bit_ddr-default>
+				<profile-16bit-in-32bit-ddr layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-RDP488_1024M16_DDR5.elf</qcconfig>
+					</bootldr_components>
+				</profile-16bit-in-32bit-ddr>
 				<profile-2048 layouts="default,vendor">
 					<bootldr_components>
 						<qcconfig>qcconfig-RDP488_1024M32_DDR5_LM2048.elf</qcconfig>
