@@ -1533,11 +1533,29 @@ class Pack(object):
                     for component in bootldr_override:
                         tag_ftype = component.get("flash")
                         tag_mode = component.get("mode")
+
+                        # Check if we should apply this override
+                        should_override = False
+
                         if tag_ftype != None and tag_mode != None:
+                            # Both flash and mode specified - check both
                             tag_ftype = tag_ftype.split(",")
                             if self.flash_type in tag_ftype and tag_mode == MODE:
-                                bootldr_components[component.tag] = component.text
+                                should_override = True
+                        elif tag_ftype != None:
+                            # Only flash specified - check flash type
+                            tag_ftype = tag_ftype.split(",")
+                            if self.flash_type in tag_ftype:
+                                should_override = True
+                        elif tag_mode != None:
+                            # Only mode specified - check mode
+                            if tag_mode == MODE:
+                                should_override = True
                         else:
+                            # Neither specified - apply to all
+                            should_override = True
+
+                        if should_override:
                             bootldr_components[component.tag] = component.text
 
             # Check if we need to generate a bootldr image
@@ -2035,20 +2053,25 @@ class Pack(object):
 
             # Get qcconfig component based on mode (if mode attribute exists)
             qcconfig_elements = bootldr_section.findall(".//qcconfig")
+            qcconfig_default = None
             qcconfig_found = False
+
+            # Look for exact mode match
             for qcconfig in qcconfig_elements:
                 mode_attr = qcconfig.get("mode")
 
-                # If mode attribute exists, check if it matches
-                if mode_attr:
-                    if mode_attr == mode:
-                        components["qcconfig"] = qcconfig.text
-                        qcconfig_found = True
-                        break
-                # If no mode attribute, use it as default
-                elif not qcconfig_found:
+                # If mode attribute matches, use it
+                if mode_attr == mode:
                     components["qcconfig"] = qcconfig.text
                     qcconfig_found = True
+                    break
+                # Store the first qcconfig without mode attribute as default
+                elif not mode_attr and qcconfig_default is None:
+                    qcconfig_default = qcconfig.text
+
+            # If no mode-specific match found, use default (no mode attribute)
+            if not qcconfig_found and qcconfig_default is not None:
+                components["qcconfig"] = qcconfig_default
 
             # Get uboot component based on flash_type and mode
             uboot_elements = bootldr_section.findall(".//uboot")
