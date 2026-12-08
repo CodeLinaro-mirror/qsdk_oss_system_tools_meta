@@ -142,6 +142,28 @@ SPDX-License-Identifier: ISC
 		<entry>
 			<machid>0xF060000</machid>
 			<board>BL-EMU</board>
+			<memory>512M32_DDR4</memory>
+			<ddr4_boot_freq>1600000</ddr4_boot_freq>
+			<layouts>default,vendor</layouts>
+			<uboot_dtb_name>emulation</uboot_dtb_name>
+			<spl_dtb_name>emulation</spl_dtb_name>
+			<kernel_dtb_name>emulation-fbc</kernel_dtb_name>
+			<fw_override>
+				<profile-default layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-BL-EMU_512M32_DDR4.elf</qcconfig>
+					</bootldr_components>
+				</profile-default>
+				<profile-512 layouts="default,vendor">
+					<bootldr_components>
+						<qcconfig>qcconfig-BL-EMU_512M32_DDR4_LM512.elf</qcconfig>
+					</bootldr_components>
+				</profile-512>
+			</fw_override>
+		</entry>
+		<entry>
+			<machid>0xF060001</machid>
+			<board>BL-EMU-DDR5</board>
 			<memory>1024M32_DDR5</memory>
 			<ddr5_boot_freq>1600000</ddr5_boot_freq>
 			<layouts>default,vendor</layouts>
