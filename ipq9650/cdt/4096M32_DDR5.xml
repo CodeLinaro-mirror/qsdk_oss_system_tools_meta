@@ -24,7 +24,7 @@ SPDX-License-Identifier: ISC
 				<props name="magic_number" type="DALPROP_ATTR_TYPE_BYTE_SEQ">0x00, 0x52, 0x44, 0x44, end</props>
 				<props name="checksum" type="DALPROP_ATTR_TYPE_BYTE_SEQ">0xFF, 0xFF, 0x00, 0x00, end</props>
 				<props name="num_of_device" type="DALPROP_ATTR_TYPE_UINT32">1</props>
-				<props name="size_of_param" type="DALPROP_ATTR_TYPE_UINT32">348</props>
+				<props name="size_of_param" type="DALPROP_ATTR_TYPE_UINT32">352</props>
 				<props name="interleaved" type="DALPROP_ATTR_TYPE_UINT32">0</props>
 				<props name="OBT_Threshold" type="DALPROP_ATTR_TYPE_UINT32">0</props>
 				<props name="ODT_Threshold" type="DALPROP_ATTR_TYPE_UINT32">0</props>
@@ -119,6 +119,7 @@ SPDX-License-Identifier: ISC
 				<props name="tRx_DQS2DQ" type="DALPROP_ATTR_TYPE_UINT32">114</props>
 				<props name="num_bankgroups_cs0" type="DALPROP_ATTR_TYPE_UINT32">8</props>
 				<props name="vref_cs" type="DALPROP_ATTR_TYPE_UINT32">65</props>
+				<props name="force_train_32bit" type="DALPROP_ATTR_TYPE_UINT32">0</props>
 				<props name="manufacture_name" type="DALPROP_ATTR_TYPE_UINT32">0</props>
 				<props name="ddr_type" type="DALPROP_ATTR_TYPE_UINT32">11</props>
 				<props name="num_rows_cs0" type="DALPROP_ATTR_TYPE_UINT32">17</props>
@@ -206,6 +207,7 @@ SPDX-License-Identifier: ISC
 				<props name="tRx_DQS2DQ" type="DALPROP_ATTR_TYPE_UINT32">114</props>
 				<props name="num_bankgroups_cs0" type="DALPROP_ATTR_TYPE_UINT32">8</props>
 				<props name="vref_cs" type="DALPROP_ATTR_TYPE_UINT32">65</props>
+				<props name="force_train_32bit" type="DALPROP_ATTR_TYPE_UINT32">0</props>
 			</device>
 		</driver>
 	</module>

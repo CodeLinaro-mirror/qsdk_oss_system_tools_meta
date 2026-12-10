@@ -1533,11 +1533,29 @@ class Pack(object):
                     for component in bootldr_override:
                         tag_ftype = component.get("flash")
                         tag_mode = component.get("mode")
+
+                        # Check if we should apply this override
+                        should_override = False
+
                         if tag_ftype != None and tag_mode != None:
+                            # Both flash and mode specified - check both
                             tag_ftype = tag_ftype.split(",")
                             if self.flash_type in tag_ftype and tag_mode == MODE:
-                                bootldr_components[component.tag] = component.text
+                                should_override = True
+                        elif tag_ftype != None:
+                            # Only flash specified - check flash type
+                            tag_ftype = tag_ftype.split(",")
+                            if self.flash_type in tag_ftype:
+                                should_override = True
+                        elif tag_mode != None:
+                            # Only mode specified - check mode
+                            if tag_mode == MODE:
+                                should_override = True
                         else:
+                            # Neither specified - apply to all
+                            should_override = True
+
+                        if should_override:
                             bootldr_components[component.tag] = component.text
 
             # Check if we need to generate a bootldr image
@@ -2027,11 +2045,33 @@ class Pack(object):
         bootldr_section = root.find(".//data[@type='BOOTLDR_COMPONENTS']")
 
         if bootldr_section is not None:
-            # Get qclib, qcconfig, tfa_bl31, optee, shrm, and dcb components
-            for component_tag in ["qclib", "qcconfig", "tfa_bl31", "optee", "shrm", "dcb"]:
+            # Get qclib, tfa_bl31, optee, shrm, and dcb components
+            for component_tag in ["qclib", "tfa_bl31", "optee", "shrm", "dcb"]:
                 component = bootldr_section.find(".//%s" % component_tag)
                 if component is not None:
                     components[component_tag] = component.text
+
+            # Get qcconfig component based on mode (if mode attribute exists)
+            qcconfig_elements = bootldr_section.findall(".//qcconfig")
+            qcconfig_default = None
+            qcconfig_found = False
+
+            # Look for exact mode match
+            for qcconfig in qcconfig_elements:
+                mode_attr = qcconfig.get("mode")
+
+                # If mode attribute matches, use it
+                if mode_attr == mode:
+                    components["qcconfig"] = qcconfig.text
+                    qcconfig_found = True
+                    break
+                # Store the first qcconfig without mode attribute as default
+                elif not mode_attr and qcconfig_default is None:
+                    qcconfig_default = qcconfig.text
+
+            # If no mode-specific match found, use default (no mode attribute)
+            if not qcconfig_found and qcconfig_default is not None:
+                components["qcconfig"] = qcconfig_default
 
             # Get uboot component based on flash_type and mode
             uboot_elements = bootldr_section.findall(".//uboot")

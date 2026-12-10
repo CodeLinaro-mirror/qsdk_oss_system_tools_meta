@@ -1513,6 +1513,11 @@ def main():
             os.system("sed -i '/zqndr_zdata/s/6686687/6688767/' " + cdir + "/ipq9650/cdt/*DDR5.xml")
             print("Updated CDT parameter for IPQ9650 MBN v7 compatibility")
 
+        # Update force_train_32bit for 16bit-in-32bit-ddr memory profile
+        if arch == "ipq9650" and memory == "16bit-in-32bit-ddr":
+            os.system("sed -i '/force_train_32bit/s/>0</>1</' " + cdir + "/ipq9650/cdt/*DDR5.xml")
+            print("Updated force_train_32bit parameter from 0 to 1 in CDT files (16bit-in-32bit-ddr profile)")
+
         if to_generate_cdt == "true":
             if gen_cdt() != 0:
                 return -1
